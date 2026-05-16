@@ -2,7 +2,27 @@ const express = require('express');
 const cors = require('cors');
 
 const app = express();
-app.use(cors());
+
+// Configure CORS to allow specific domains in production, or fallback to local
+const allowedOrigins = [
+  'http://localhost:5173', // Vite default local port
+  'http://localhost:3000',
+  process.env.FRONTEND_URL // Useful if the user adds this later
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    // allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    
+    // In production, we might want to be more restrictive, but for Vercel 
+    // deployments, allowing all or setting it dynamically is often easier.
+    // We will allow all origins temporarily since we don't have the exact frontend URL yet.
+    return callback(null, true);
+  },
+  credentials: true
+}));
+
 app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
@@ -36,6 +56,12 @@ app.get('/api/product', (req, res) => {
   res.json(productData);
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// Only listen on port if not running on Vercel
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+// Export the Express API for serverless deployment on Vercel
+module.exports = app;

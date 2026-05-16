@@ -10,8 +10,9 @@ function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // In a real app we'd proxy this or use env variables. Hardcoded for local testing.
-    axios.get('http://localhost:5000/api/product')
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    
+    axios.get(`${apiUrl}/api/product`)
       .then(response => {
         setProduct(response.data);
         setLoading(false);
