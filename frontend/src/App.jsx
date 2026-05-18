@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, memo } from 'react';
 import axios from 'axios';
 import HeroSection from './components/HeroSection';
 import DetailsSection from './components/DetailsSection';
 import PricingSection from './components/PricingSection';
 
+const MemoDetailsSection = memo(DetailsSection);
+const MemoPricingSection = memo(PricingSection);
+
 function App() {
   const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -15,28 +17,22 @@ function App() {
     axios.get(`${apiUrl}/api/product`)
       .then(response => {
         setProduct(response.data);
-        setLoading(false);
       })
       .catch(err => {
         console.error('Error fetching product:', err);
         setError('Failed to load product details.');
-        setLoading(false);
       });
   }, []);
 
-  if (loading) {
-    return <div style={{ height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Loading...</div>;
-  }
-
   if (error) {
-    return <div style={{ height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#f87171' }}>{error}</div>;
+    return <div style={{ height: '100dvh', display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#f87171' }}>{error}</div>;
   }
 
   return (
     <div className="App">
       <HeroSection product={product} />
-      <DetailsSection product={product} />
-      <PricingSection product={product} />
+      {product && <MemoDetailsSection product={product} />}
+      {product && <MemoPricingSection product={product} />}
     </div>
   );
 }

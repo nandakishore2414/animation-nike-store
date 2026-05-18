@@ -55,3 +55,40 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+/* Mobile responsive fixes for Hero Section */
+.hero-overlays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-text-block {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  top: 40%;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .hero-text-block.title-text {
+    top: 8%; /* Push title well above the shoe */
+  }
+  .hero-text-block.feature-text {
+    top: auto;
+    bottom: 8%; /* Push feature well below the shoe */
+  }
+}
